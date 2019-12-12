@@ -22,3 +22,5 @@ The states are collected via the Environment.get...( calls, and these are availa
 3. `FileUtils.sizeOfDirectory` explicitly crashes when a file does not exist. Rather than crash, we roll our own so that in the scenario where a file is missing we can call `File.length`. This `File.length` will check for a valid file, if invalid then return 0 as the size, rather than crashing.
 
 4. `ContextCompat.getExternalFilesDirs(context, null)[0];` calls down to `new File[] { context.getExternalFilesDir(type) };` which can be null when the shared storage is not available. Confusingly it seems that on earlier versions of android this shared storage is flagged as SD card storage even when there might not be an SD card involved. Rather than allowing a `NPE` to occur we deal with the error and return an empty list to display to the user.
+
+5. Not all manufacturers set a system variable for `system.getEnv("SECONDARY_STORAGE");` so we have several different approaches for retrieving secondary storage locations, which we then filter to remove duplicates.
